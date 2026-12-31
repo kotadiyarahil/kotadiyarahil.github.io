@@ -23,48 +23,54 @@
     };
   </script>
   <style>
-    /* Theme CSS Variables */
+    /* Theme CSS Variables — Electric Indigo & Amber-Gold on Deep Obsidian Slate */
     :root,
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #070d11;
-      --surface: #0d171e;
-      --surface-2: #122029;
-      --surface-glass: rgba(13, 23, 30, 0.82);
-      --ink: #e6f1f5;
-      --mute: #8ea6b2;
-      --line: #1e3340;
-      --line-strong: #2c4a5c;
-      --accent: #2dd4bf;
-      --accent-2: #38bdf8;
+      --bg: #0b0d14;
+      --surface: #131722;
+      --surface-2: #191f2e;
+      --surface-glass: rgba(19, 23, 34, 0.84);
+      --ink: #e8edf5;
+      --mute: #8d98b0;
+      --line: #23293a;
+      --line-strong: #323b52;
+      --accent: #f59e0b;
+      --accent-bright: #fbbf24;
+      --accent-2: #6366f1;
+      --accent-2-bright: #818cf8;
       --emerald: #34d399;
       --amber: #fbbf24;
-      --grid-color: rgba(45, 212, 191, 0.045);
-      --glow: rgba(45, 212, 191, 0.16);
-      --term-bg: #060b0f;
-      --term-bar: #0e1921;
-      --shadow-card: 0 18px 40px -20px rgba(0, 0, 0, 0.75);
+      --grid-color: rgba(99, 102, 241, 0.055);
+      --glow: rgba(245, 158, 11, 0.18);
+      --glow-indigo: rgba(99, 102, 241, 0.16);
+      --term-bg: #090b12;
+      --term-bar: #111521;
+      --shadow-card: 0 18px 40px -20px rgba(0, 0, 0, 0.8);
     }
 
     :root[data-theme="light"] {
       color-scheme: light;
-      --bg: #f1f6f8;
+      --bg: #f6f5f2;
       --surface: #ffffff;
-      --surface-2: #e8f1f4;
-      --surface-glass: rgba(255, 255, 255, 0.86);
-      --ink: #0f242c;
-      --mute: #4a6470;
-      --line: #cfe0e6;
-      --line-strong: #a7c3cd;
-      --accent: #0d9488;
-      --accent-2: #0284c7;
+      --surface-2: #eceae4;
+      --surface-glass: rgba(255, 255, 255, 0.88);
+      --ink: #161925;
+      --mute: #5a6275;
+      --line: #e2e0d9;
+      --line-strong: #cbc7bc;
+      --accent: #b45309;
+      --accent-bright: #d97706;
+      --accent-2: #4338ca;
+      --accent-2-bright: #4f46e5;
       --emerald: #059669;
-      --amber: #d97706;
-      --grid-color: rgba(13, 148, 136, 0.06);
-      --glow: rgba(13, 148, 136, 0.14);
-      --term-bg: #0c161c;
-      --term-bar: #13222b;
-      --shadow-card: 0 18px 36px -22px rgba(15, 36, 44, 0.18);
+      --amber: #b45309;
+      --grid-color: rgba(67, 56, 202, 0.05);
+      --glow: rgba(180, 83, 9, 0.14);
+      --glow-indigo: rgba(67, 56, 202, 0.12);
+      --term-bg: #10131e;
+      --term-bar: #171b29;
+      --shadow-card: 0 18px 36px -22px rgba(22, 25, 37, 0.16);
     }
 
     * { box-sizing: border-box; }
@@ -76,10 +82,11 @@
       color: var(--ink);
       font-family: "IBM Plex Sans", system-ui, sans-serif;
       background-image:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(45, 212, 191, 0.12), transparent 60%),
+        radial-gradient(ellipse 80% 50% at 50% -10%, var(--glow-indigo), transparent 60%),
+        radial-gradient(ellipse 50% 35% at 85% 5%, var(--glow), transparent 55%),
         linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-      background-size: 100% 100%, 44px 44px, 44px 44px;
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
       transition: background-color 0.25s ease, color 0.25s ease;
       overflow-x: hidden;
     }
@@ -122,7 +129,7 @@
       display: inline-block;
       width: 8px;
       height: 1.1em;
-      background: #2dd4bf;
+      background: var(--accent);
       vertical-align: text-bottom;
       animation: blink 1s step-end infinite;
     }
@@ -195,7 +202,7 @@
     /* Terminal Scrollbar */
     .term-scroll::-webkit-scrollbar { width: 6px; }
     .term-scroll::-webkit-scrollbar-track { background: transparent; }
-    .term-scroll::-webkit-scrollbar-thumb { background: #1e3340; border-radius: 999px; }
+    .term-scroll::-webkit-scrollbar-thumb { background: #23293a; border-radius: 999px; }
 
     /* Toast Feedback */
     #toast {
@@ -297,7 +304,7 @@
 
         <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.03]">
           Rahil<br>
-          <span class="bg-clip-text text-transparent bg-gradient-to-r from-[#2dd4bf] to-[#38bdf8]">Kotadiya</span>
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-[#f59e0b] to-[#818cf8]">Kotadiya</span>
         </h1>
 
         <p class="text-base sm:text-lg leading-relaxed max-w-xl" style="color: var(--mute)">
@@ -305,7 +312,7 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="mailto:rahilkotadiya16@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm transition-transform hover:-translate-y-0.5 shadow-lg" style="background: linear-gradient(135deg, #2dd4bf, #38bdf8); color: #051318">
+          <a href="mailto:rahilkotadiya16@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm transition-transform hover:-translate-y-0.5 shadow-lg" style="background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #161925">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect width="20" height="16" x="2" y="4" rx="2"></rect>
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
@@ -319,6 +326,13 @@
             </svg>
             <span>GitHub</span>
           </a>
+
+          <a href="https://www.linkedin.com/in/kotadiya-rahil-1419a8251/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border transition-all hover:border-[var(--accent-2)] hover:-translate-y-0.5" style="border-color: var(--line-strong); background: var(--surface); color: var(--ink)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" style="color: var(--accent-2-bright)">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
         </div>
       </div>
 
@@ -326,41 +340,41 @@
       <div class="lg:col-span-6">
         <div class="rounded-2xl overflow-hidden border shadow-2xl" style="border-color: var(--line-strong); background: var(--term-bg)">
           <!-- Terminal Top Bar -->
-          <div class="flex items-center justify-between px-4 py-3 border-b" style="background: var(--term-bar); border-color: #1a2d38">
+          <div class="flex items-center justify-between px-4 py-3 border-b" style="background: var(--term-bar); border-color: #23293a">
             <div class="flex items-center gap-2">
               <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span>
               <span class="w-3 h-3 rounded-full bg-[#febc2e]"></span>
               <span class="w-3 h-3 rounded-full bg-[#28c840]"></span>
             </div>
-            <div class="font-mono text-xs text-[#8ea6b2]">rahil@sec-lab:~</div>
-            <div class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#142a36] text-[#2dd4bf]">bash</div>
+            <div class="font-mono text-xs text-[#8d98b0]">rahil@sec-lab:~</div>
+            <div class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#1d2336] text-[#fbbf24]">bash</div>
           </div>
 
           <!-- Terminal Quick Chips -->
-          <div class="flex flex-wrap items-center gap-1.5 px-4 py-2.5 border-b" style="border-color: #15252f; background: #0a1319">
-            <span class="font-mono text-[11px] text-[#6d8795] mr-1">try:</span>
-            <button type="button" data-cmd="whoami" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#1e3a46] text-[#7dd3fc] hover:bg-[#132a36] transition-colors">whoami</button>
-            <button type="button" data-cmd="projects" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#1e3a46] text-[#2dd4bf] hover:bg-[#132a36] transition-colors">projects</button>
-            <button type="button" data-cmd="skills" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#1e3a46] text-[#34d399] hover:bg-[#132a36] transition-colors">skills</button>
-            <button type="button" data-cmd="contact" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#1e3a46] text-[#fbbf24] hover:bg-[#132a36] transition-colors">contact</button>
-            <button type="button" data-cmd="sudo hire" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#1e3a46] text-[#f472b6] hover:bg-[#132a36] transition-colors">sudo hire</button>
+          <div class="flex flex-wrap items-center gap-1.5 px-4 py-2.5 border-b" style="border-color: #1c2233; background: #0d1019">
+            <span class="font-mono text-[11px] text-[#6d7891] mr-1">try:</span>
+            <button type="button" data-cmd="whoami" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#2a3147] text-[#818cf8] hover:bg-[#191f2e] transition-colors">whoami</button>
+            <button type="button" data-cmd="projects" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#2a3147] text-[#fbbf24] hover:bg-[#191f2e] transition-colors">projects</button>
+            <button type="button" data-cmd="skills" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#2a3147] text-[#34d399] hover:bg-[#191f2e] transition-colors">skills</button>
+            <button type="button" data-cmd="contact" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#2a3147] text-[#f59e0b] hover:bg-[#191f2e] transition-colors">contact</button>
+            <button type="button" data-cmd="sudo hire" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#2a3147] text-[#f472b6] hover:bg-[#191f2e] transition-colors">sudo hire</button>
           </div>
 
           <!-- Terminal Output -->
-          <div id="termOutput" class="term-scroll h-64 sm:h-72 overflow-y-auto p-4 font-mono text-xs sm:text-[13px] leading-relaxed text-[#d7e8ee] space-y-3">
+          <div id="termOutput" class="term-scroll h-64 sm:h-72 overflow-y-auto p-4 font-mono text-xs sm:text-[13px] leading-relaxed text-[#d9e0ee] space-y-3">
             <div>
-              <span class="text-[#34d399]">rahil@sec-lab</span><span class="text-[#8ea6b2]">:</span><span class="text-[#38bdf8]">~</span><span class="text-[#8ea6b2]">$</span> <span class="text-[#e6f1f5]">help</span>
-              <p class="mt-1 text-[#8ea6b2]">Interactive shell ready. Type a command or click a chip above.</p>
-              <p class="text-[#2dd4bf]">Available: whoami, projects, pipeline, skills, experience, education, contact, date, clear, sudo hire</p>
+              <span class="text-[#34d399]">rahil@sec-lab</span><span class="text-[#8d98b0]">:</span><span class="text-[#818cf8]">~</span><span class="text-[#8d98b0]">$</span> <span class="text-[#e8edf5]">help</span>
+              <p class="mt-1 text-[#8d98b0]">Interactive shell ready. Type a command or click a chip above.</p>
+              <p class="text-[#fbbf24]">Available: whoami, projects, pipeline, skills, experience, education, contact, links, date, clear, sudo hire</p>
             </div>
           </div>
 
           <!-- Terminal Input -->
-          <form id="termForm" class="flex items-center gap-2 px-4 py-3 border-t" style="border-color: #15252f; background: #091116">
+          <form id="termForm" class="flex items-center gap-2 px-4 py-3 border-t" style="border-color: #1c2233; background: #0c0f17">
             <label for="termInput" class="font-mono text-xs sm:text-[13px] shrink-0">
-              <span class="text-[#34d399]">rahil@sec-lab</span><span class="text-[#8ea6b2]">:</span><span class="text-[#38bdf8]">~</span><span class="text-[#8ea6b2]">$</span>
+              <span class="text-[#34d399]">rahil@sec-lab</span><span class="text-[#8d98b0]">:</span><span class="text-[#818cf8]">~</span><span class="text-[#8d98b0]">$</span>
             </label>
-            <input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="type a command..." class="w-full bg-transparent text-[#e6f1f5] font-mono text-xs sm:text-[13px] focus:outline-none placeholder:text-[#4e6875]">
+            <input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="type a command..." class="w-full bg-transparent text-[#e8edf5] font-mono text-xs sm:text-[13px] focus:outline-none placeholder:text-[#566078]">
           </form>
         </div>
       </div>
@@ -610,19 +624,26 @@
       <div class="relative pl-6 sm:pl-8 space-y-6 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[2px]" style="--tw-before-bg: var(--line)">
         <div class="absolute left-[7px] top-2 bottom-2 w-[2px]" style="background: linear-gradient(to bottom, var(--accent), var(--accent-2), transparent)"></div>
 
-        <!-- Role 0 (Most Recent) -->
-        <article class="relative surface-card rounded-2xl p-6">
-          <span class="absolute -left-[25px] sm:-left-[33px] top-7 w-4 h-4 rounded-full border-2" style="border-color: var(--emerald); background: var(--bg); box-shadow: 0 0 10px var(--glow)"></span>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-            <h3 class="font-display text-xl font-bold">GitHub AI Data Trainer (Linux), SME Freelancer</h3>
-            <span class="font-mono text-xs px-3 py-1 rounded-full border w-fit" style="border-color: var(--line-strong); color: var(--emerald)">November 2026 – present</span>
-          </div>
-          <p class="text-sm leading-relaxed" style="color: var(--mute)">Evaluating, curating, and refining AI training data focused on Linux systems, command-line workflows, shell scripting, and technical accuracy on GitHub.</p>
-        </article>
-
         <!-- Role 1 -->
         <article class="relative surface-card rounded-2xl p-6">
-          <span class="absolute -left-[25px] sm:-left-[33px] top-7 w-4 h-4 rounded-full border-2" style="border-color: var(--accent); background: var(--bg); box-shadow: 0 0 10px var(--glow)"></span>
+          <span class="absolute -left-[25px] sm:-left-[33px] top-7 w-4 h-4 rounded-full border-2" style="border-color: var(--emerald); background: var(--bg); box-shadow: 0 0 10px var(--glow)"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1">
+            <h3 class="font-display text-xl font-bold">AI Data Trainer (Linux / GitHub) — SME Freelancer</h3>
+            <span class="font-mono text-xs px-3 py-1 rounded-full border w-fit" style="border-color: var(--line-strong); color: var(--emerald)">November 2026 – Present</span>
+          </div>
+          <p class="font-mono text-xs mb-2" style="color: var(--accent)">SME Careers (Freelance)</p>
+          <p class="text-sm leading-relaxed mb-4" style="color: var(--mute)">Train and evaluate AI models on Linux system administration, command-line workflows, and GitHub-based technical tasks as a subject-matter expert (SME) freelancer.</p>
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t" style="border-color: var(--line)">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--emerald)">Linux</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--accent)">GitHub</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--accent-2)">AI Training</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--amber)">SME</span>
+          </div>
+        </article>
+
+        <!-- Role 2 -->
+        <article class="relative surface-card rounded-2xl p-6">
+          <span class="absolute -left-[25px] sm:-left-[33px] top-7 w-4 h-4 rounded-full border-2" style="border-color: var(--accent); background: var(--bg)"></span>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
             <h3 class="font-display text-xl font-bold">Business Development Executive, freelance</h3>
             <span class="font-mono text-xs px-3 py-1 rounded-full border w-fit" style="border-color: var(--line-strong); color: var(--accent)">2025 – present</span>
@@ -630,7 +651,7 @@
           <p class="text-sm leading-relaxed" style="color: var(--mute)">Explain IT and cloud services to clients and turn their requirements into proposals.</p>
         </article>
 
-        <!-- Role 2 -->
+        <!-- Role 3 -->
         <article class="relative surface-card rounded-2xl p-6">
           <span class="absolute -left-[25px] sm:-left-[33px] top-7 w-4 h-4 rounded-full border-2" style="border-color: var(--accent-2); background: var(--bg)"></span>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
@@ -776,7 +797,7 @@
         <p class="text-base sm:text-lg mt-3 max-w-md mx-auto" style="color: var(--mute)">Email me and tell me what keeps breaking.</p>
 
         <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
-          <a href="mailto:rahilkotadiya16@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm transition-transform hover:-translate-y-0.5 shadow-lg" style="background: linear-gradient(135deg, #2dd4bf, #38bdf8); color: #051318">
+          <a href="mailto:rahilkotadiya16@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm transition-transform hover:-translate-y-0.5 shadow-lg" style="background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #161925">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
             <span>Email me</span>
           </a>
@@ -789,6 +810,11 @@
           <a href="https://github.com/kotadiyarahil" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border transition-all hover:border-[var(--accent)]" style="border-color: var(--line-strong); background: var(--surface); color: var(--ink)">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.97 10.97 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.14 0 .31.21.68.8.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
             <span>GitHub</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/kotadiya-rahil-1419a8251/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border transition-all hover:border-[var(--accent-2)]" style="border-color: var(--line-strong); background: var(--surface); color: var(--ink)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" style="color: var(--accent-2-bright)"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>LinkedIn</span>
           </a>
         </div>
 
@@ -848,7 +874,7 @@
     const termInput = document.getElementById('termInput');
 
     const commands = {
-      help: () => 'Available commands: <span class="text-[#2dd4bf]">whoami</span>, <span class="text-[#2dd4bf]">projects</span>, <span class="text-[#2dd4bf]">pipeline</span>, <span class="text-[#2dd4bf]">skills</span>, <span class="text-[#2dd4bf]">experience</span>, <span class="text-[#2dd4bf]">education</span>, <span class="text-[#2dd4bf]">contact</span>, <span class="text-[#2dd4bf]">date</span>, <span class="text-[#2dd4bf]">clear</span>, <span class="text-[#2dd4bf]">sudo hire</span>',
+      help: () => 'Available commands: <span class="text-[#fbbf24]">whoami</span>, <span class="text-[#fbbf24]">projects</span>, <span class="text-[#fbbf24]">pipeline</span>, <span class="text-[#fbbf24]">skills</span>, <span class="text-[#fbbf24]">experience</span>, <span class="text-[#fbbf24]">education</span>, <span class="text-[#fbbf24]">contact</span>, <span class="text-[#fbbf24]">links</span>, <span class="text-[#fbbf24]">date</span>, <span class="text-[#fbbf24]">clear</span>, <span class="text-[#fbbf24]">sudo hire</span>',
       whoami: () => 'Rahil Kotadiya — MSc Global Information Security Management student in Prague. Hardening Linux, automating ops, and building human-in-the-loop AI security agents.',
       projects: () => [
         '1. AI security alert triage agent (Python, pytest)',
@@ -857,13 +883,14 @@
         '4. Server health monitor and log analyzer (Bash, Python, cron)',
         '5. Ubuntu server home lab (Ubuntu, systemd, Bash)'
       ].join('<br>'),
-      pipeline: () => '01 Code → 02 Build → 03 Test → 04 Deploy → 05 Monitor<br><span class="text-[#8ea6b2]">Tip: Scroll to #pipeline and hit "Simulate Run".</span>',
-      skills: () => '<span class="text-[#34d399]">Linux:</span> Ubuntu, RHEL, Kali, hardening, SSH, firewalls, systemd<br><span class="text-[#2dd4bf]">Automation:</span> Python, Bash, Git, Docker, Ansible & Terraform basics<br><span class="text-[#38bdf8]">Cloud/Obs:</span> GCP, AWS, Elasticsearch, Kibana, Prometheus, Grafana',
+      pipeline: () => '01 Code → 02 Build → 03 Test → 04 Deploy → 05 Monitor<br><span class="text-[#8d98b0]">Tip: Scroll to #pipeline and hit "Simulate Run".</span>',
+      skills: () => '<span class="text-[#34d399]">Linux:</span> Ubuntu, RHEL, Kali, hardening, SSH, firewalls, systemd<br><span class="text-[#fbbf24]">Automation:</span> Python, Bash, Git, Docker, Ansible & Terraform basics<br><span class="text-[#818cf8]">Cloud/Obs:</span> GCP, AWS, Elasticsearch, Kibana, Prometheus, Grafana',
       experience: () => '• Nov 2026–present: GitHub AI Data Trainer (Linux), SME Freelancer<br>• 2025–present: Business Development Executive, freelance<br>• 2023–2025: IT Support, Experial Digipace Tech',
-      education: () => '• MSc Global Information Security Management — CZU Prague (2025–present)<br>• BCA — Bhakta Kavi Narsinh Mehta University (2021–2024)',
-      contact: () => 'Email: <span class="text-[#2dd4bf]">rahilkotadiya16@gmail.com</span><br>GitHub: <span class="text-[#38bdf8]">github.com/kotadiyarahil</span><br>Location: Prague, Czechia',
+      education: () => '• MSc Global Information Security Management — CZU Prague (2025–present)<br>• BCA — Bhakta Kavi Narsinh Mehta University (2023–2024)',
+      contact: () => 'Email: <span class="text-[#fbbf24]">rahilkotadiya16@gmail.com</span><br>GitHub: <span class="text-[#818cf8]">github.com/kotadiyarahil</span><br>LinkedIn: <span class="text-[#34d399]">linkedin.com/in/kotadiya-rahil-1419a8251</span><br>Location: Prague, Czechia',
+      links: () => '• Email: <span class="text-[#fbbf24]">rahilkotadiya16@gmail.com</span><br>• GitHub: <a href="https://github.com/kotadiyarahil" target="_blank" rel="noopener" class="text-[#818cf8] underline">github.com/kotadiyarahil</a><br>• LinkedIn: <a href="https://www.linkedin.com/in/kotadiya-rahil-1419a8251/" target="_blank" rel="noopener" class="text-[#34d399] underline">linkedin.com/in/kotadiya-rahil-1419a8251</a>',
       date: () => new Date().toString(),
-      'sudo hire': () => '<span class="text-[#34d399]">[sudo] approval required:</span> Asking human... <span class="text-[#fbbf24]">APPROVED!</span><br>Email <span class="text-[#2dd4bf]">rahilkotadiya16@gmail.com</span> to kick off the conversation.'
+      'sudo hire': () => '<span class="text-[#34d399]">[sudo] approval required:</span> Asking human... <span class="text-[#fbbf24]">APPROVED!</span><br>Email <span class="text-[#fbbf24]">rahilkotadiya16@gmail.com</span> or connect on <a href="https://www.linkedin.com/in/kotadiya-rahil-1419a8251/" target="_blank" rel="noopener" class="text-[#818cf8] underline">LinkedIn</a>.'
     };
 
     function runCommand(raw) {
@@ -877,10 +904,10 @@
       const safeCmd = raw.replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const response = commands[cmd]
         ? commands[cmd]()
-        : `bash: ${safeCmd}: command not found. Type <span class="text-[#2dd4bf]">help</span>.`;
+        : `bash: ${safeCmd}: command not found. Type <span class="text-[#fbbf24]">help</span>.`;
       entry.innerHTML = `
-        <div><span class="text-[#34d399]">rahil@sec-lab</span><span class="text-[#8ea6b2]">:</span><span class="text-[#38bdf8]">~</span><span class="text-[#8ea6b2]">$</span> <span class="text-[#e6f1f5]">${safeCmd}</span></div>
-        <div class="mt-1 text-[#b6ccd6]">${response}</div>
+        <div><span class="text-[#34d399]">rahil@sec-lab</span><span class="text-[#8d98b0]">:</span><span class="text-[#818cf8]">~</span><span class="text-[#8d98b0]">$</span> <span class="text-[#e8edf5]">${safeCmd}</span></div>
+        <div class="mt-1 text-[#c5cedf]">${response}</div>
       `;
       termOutput.appendChild(entry);
       termOutput.scrollTop = termOutput.scrollHeight;
