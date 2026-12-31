@@ -1,97 +1,1026 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rahil Kotadiya – Linux, automation and security</title>
-<meta name="claude:search" content="Portfolio of Rahil Kotadiya, an information security master’s student in Prague. It lists Linux, automation and security projects, experience, skills and contact details on one plain, readable page.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eef2f3;--ink:#10262e;--mute:#4a626a;--line:#b9c9ce;--hero:#0d4f5c;--on:#f2fbfa;--link:#0b6673;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1c21;--ink:#e3eef0;--mute:#9db4bb;--line:#2c454d;--hero:#123f49;--link:#6fd0d6}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1c21;--ink:#e3eef0;--mute:#9db4bb;--line:#2c454d;--hero:#123f49;--link:#6fd0d6}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
-.wrap{max-width:60rem;margin:auto;padding:0 1.25rem}
-header{background:var(--hero);color:var(--on);padding:4rem 0 3rem}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
-h1{font-size:clamp(2.8rem,10vw,5.5rem);font-weight:800}
-header p{max-width:34rem;font-size:1.15rem}
-header a{color:var(--on);margin-right:1.25rem;font-weight:600}
-a{color:var(--link)}
-section{display:grid;grid-template-columns:12rem 1fr;gap:1rem 2rem;padding:2.5rem 0;border-bottom:1px solid var(--line)}
-h2{font-size:1.5rem}
-h3{font-size:1.15rem;margin-bottom:.25rem}
-article{margin-bottom:1.75rem}
-article p{margin:0}
-small,dt{color:var(--mute);font-size:.9rem}
-dt{font-weight:600}
-dd{margin:0 0 .8rem}
-dl{margin:0}
-footer{padding:2rem 0}
-.pipe{display:flex;flex-wrap:wrap;gap:.5rem}
-.pipe button{flex:1 1 6rem;font:600 1rem "IBM Plex Sans",system-ui,sans-serif;padding:.8rem;background:none;color:var(--ink);border:2px solid var(--line);border-bottom-width:6px;cursor:pointer}
-.pipe button[aria-pressed="true"]{border-color:var(--link)}
-.pipe button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
-#check{min-height:5rem;margin:1rem 0 0;font-size:1.15rem}
-@media (max-width:40rem){section{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rahil Kotadiya — Linux, Automation &amp; Security</title>
+  <meta name="description" content="Portfolio of Rahil Kotadiya, an information security master's student in Prague focused on Linux hardening, automation, DevSecOps, and AI security agents.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+            sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Theme CSS Variables */
+    :root,
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #070d11;
+      --surface: #0d171e;
+      --surface-2: #122029;
+      --surface-glass: rgba(13, 23, 30, 0.82);
+      --ink: #e6f1f5;
+      --mute: #8ea6b2;
+      --line: #1e3340;
+      --line-strong: #2c4a5c;
+      --accent: #2dd4bf;
+      --accent-2: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --grid-color: rgba(45, 212, 191, 0.045);
+      --glow: rgba(45, 212, 191, 0.16);
+      --term-bg: #060b0f;
+      --term-bar: #0e1921;
+      --shadow-card: 0 18px 40px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f1f6f8;
+      --surface: #ffffff;
+      --surface-2: #e8f1f4;
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --ink: #0f242c;
+      --mute: #4a6470;
+      --line: #cfe0e6;
+      --line-strong: #a7c3cd;
+      --accent: #0d9488;
+      --accent-2: #0284c7;
+      --emerald: #059669;
+      --amber: #d97706;
+      --grid-color: rgba(13, 148, 136, 0.06);
+      --glow: rgba(13, 148, 136, 0.14);
+      --term-bg: #0c161c;
+      --term-bar: #13222b;
+      --shadow-card: 0 18px 36px -22px rgba(15, 36, 44, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(45, 212, 191, 0.12), transparent 60%),
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .surface-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .surface-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--glow), 0 22px 44px -22px rgba(0, 0, 0, 0.55);
+    }
+
+    .hud-nav {
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Pulsing Status Dot */
+    @keyframes statusPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+    }
+    .status-dot {
+      background: var(--emerald);
+      animation: statusPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Terminal Cursor Blink */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .term-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1.1em;
+      background: #2dd4bf;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animated Pipeline Connectors */
+    @keyframes dashFlow {
+      to { background-position: 24px 0; }
+    }
+    .pipe-connector {
+      height: 2px;
+      background-image: linear-gradient(90deg, var(--line-strong) 50%, transparent 50%);
+      background-size: 12px 2px;
+      transition: all 0.3s ease;
+    }
+    .pipe-connector.active {
+      background-image: linear-gradient(90deg, var(--accent) 55%, transparent 55%);
+      background-size: 12px 2px;
+      animation: dashFlow 0.7s linear infinite;
+      box-shadow: 0 0 10px var(--glow);
+    }
+
+    .pipe-node {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      transition: all 0.25s ease;
+    }
+    .pipe-node:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+    .pipe-node.active {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      box-shadow: 0 0 0 3px var(--glow), 0 10px 26px -12px var(--glow);
+    }
+    .pipe-node.passed {
+      border-color: var(--emerald);
+    }
+
+    /* Project Card Top Accent */
+    .project-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      opacity: 0.75;
+      transition: opacity 0.25s ease;
+    }
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Terminal Scrollbar */
+    .term-scroll::-webkit-scrollbar { width: 6px; }
+    .term-scroll::-webkit-scrollbar-track { background: transparent; }
+    .term-scroll::-webkit-scrollbar-thumb { background: #1e3340; border-radius: 999px; }
+
+    /* Toast Feedback */
+    #toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 60;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Focus Ring */
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  </style>
 </head>
-<body>
-<header><div class="wrap">
-<h1>Rahil Kotadiya</h1>
-<p>I’m a master’s student in information security in Prague. I harden Linux systems, automate routine work and build AI agents that ask a human before doing anything risky.</p>
-<a href="mailto:rahilkotadiya16@gmail.com">rahilkotadiya16@gmail.com</a>
-<a href="https://github.com/kotadiyarahil" target="_blank" rel="noopener">GitHub</a>
-</div></header>
-<main class="wrap">
-<section><h2>What draws me</h2><div>
-<article><h3>Forward deployed engineering</h3><p>Sitting with the people who have the problem, then building the fix with them.</p></article>
-<article><h3>Security</h3><p>Hardening systems, controlling access and making AI agents safe to use.</p></article>
-<article><h3>DevSecOps</h3><p>Building security checks into delivery, so problems are caught before release.</p></article>
-</div></section>
-<section><h2>Where I’d put security</h2><div>
-<div class="pipe">
-<button type="button" aria-pressed="true" data-c="Code: review changes and scan for secrets before they are merged.">Code</button>
-<button type="button" aria-pressed="false" data-c="Build: check dependencies and container images for known vulnerabilities.">Build</button>
-<button type="button" aria-pressed="false" data-c="Test: run automated tests, including ones that try to misuse the system.">Test</button>
-<button type="button" aria-pressed="false" data-c="Deploy: give each service only the access it needs, and keep a human approval for risky changes.">Deploy</button>
-<button type="button" aria-pressed="false" data-c="Monitor: collect logs, alert on unusual activity and feed lessons back into the code.">Monitor</button>
-</div>
-<p id="check" aria-live="polite">Code: review changes and scan for secrets before they are merged.</p>
-<small>Choose a stage. This is the approach I’m learning to apply.</small>
-</div></section>
-<section><h2>Projects</h2><div>
-<article><h3>AI security alert triage agent</h3><p>Triages alerts with CVE lookup, IP reputation checks and ticket creation. Tool allowlist, human approval, prompt-injection screening and an audit log.</p><small>Python, pytest</small></article>
-<article><h3>Linux hardening auditor</h3><p>Read-only audit of SSH settings, file permissions and passwordless sudo rules, with JSON output as evidence.</p><small>Python, Linux, pytest</small></article>
-<article><h3>Nmap baseline drift detector</h3><p>Compares scans and reports newly opened and closed ports. Tested on synthetic data.</p><small>Python, Nmap, Kali Linux</small></article>
-<article><h3>Server health monitor and log analyzer</h3><p>Checks disk, CPU and memory, rotates logs and summarises errors and failed logins.</p><small>Bash, Python, cron</small></article>
-<article><h3>Ubuntu server home lab</h3><p>A hardened Ubuntu Server VM with SSH keys, a UFW firewall and automated maintenance.</p><small>Ubuntu, systemd, Bash</small></article>
-</div></section>
-<section><h2>Experience</h2><div>
-<article><h3>IT Support, Experial Digipace Tech</h3><small>2023 – 2025</small><p>Resolved support tickets, maintained Windows and Linux machines, managed access and documented fixes.</p></article>
-<article><h3>Business Development Executive, freelance</h3><small>2025 – present</small><p>Explain IT and cloud services to clients and turn their requirements into proposals.</p></article>
-</div></section>
-<section><h2>Skills</h2><dl>
-<dt>Linux</dt><dd>Ubuntu, RHEL, Kali, hardening, SSH, firewalls, systemd</dd>
-<dt>Automation</dt><dd>Python, Bash, Git, Docker, Ansible and Terraform basics</dd>
-<dt>Cloud and monitoring</dt><dd>Google Cloud, AWS, Elasticsearch, Kibana, Prometheus, Grafana</dd>
-</dl></section>
-<section><h2>Next on my list</h2><div>
-<article><h3>Kubernetes and Helm</h3><p>Deploy one of my own projects and learn to debug it when it fails.</p></article>
-<article><h3>Infrastructure as code</h3><p>Rebuild a cloud setup from scratch with Terraform and Ansible.</p></article>
-<article><h3>A secure pipeline</h3><p>Add dependency and image checks to every build.</p></article>
-</div></section>
-<section><h2>Education</h2><div>
-<article><h3>MSc Global Information Security Management</h3><p>Czech University of Life Sciences Prague</p><small>2025 – present</small></article>
-<article><h3>Bachelor of Computer Application</h3><p>Bhakta Kavi Narsinh Mehta University, Junagadh</p><small>2021 – 2024</small></article>
-<p>Certificates: Google Cloud Cybersecurity Professional; Agentic AI Development and Security Specialization.</p>
-</div></section>
-</main>
-<footer class="wrap"><h2>Have a problem to solve?</h2><p><a href="mailto:rahilkotadiya16@gmail.com">Email me</a> and tell me what keeps breaking.</p><small>Prague, Czechia. Open to forward deployed, security and DevSecOps roles.</small></footer>
-<script>
-const b=document.querySelectorAll('.pipe button');
-b.forEach(x=>x.addEventListener('click',()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));document.getElementById('check').textContent=x.dataset.c}));
-</script>
+<body class="antialiased">
+
+  <!-- Sticky HUD Navigation -->
+  <header class="hud-nav sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="font-mono text-sm sm:text-base font-semibold tracking-tight flex items-center gap-2 shrink-0" style="color: var(--ink)">
+        <span class="text-[var(--accent)]">&gt;_</span>
+        <span>rahil@prague<span class="text-[var(--accent)]">:~$</span></span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6 text-sm font-medium" style="color: var(--mute)">
+        <a href="#about" class="hover:text-[var(--accent)] transition-colors">About</a>
+        <a href="#pipeline" class="hover:text-[var(--accent)] transition-colors">Pipeline</a>
+        <a href="#projects" class="hover:text-[var(--accent)] transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-[var(--accent)] transition-colors">Experience</a>
+        <a href="#skills" class="hover:text-[var(--accent)] transition-colors">Skills</a>
+        <a href="#education" class="hover:text-[var(--accent)] transition-colors">Education</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-mono" style="border-color: var(--line); background: var(--surface); color: var(--ink)">
+          <span class="w-2 h-2 rounded-full status-dot"></span>
+          <span>Open to roles • Prague</span>
+        </div>
+
+        <button id="themeToggle" type="button" aria-label="Toggle dark and light theme" class="p-2 rounded-lg border transition-colors hover:border-[var(--accent)]" style="border-color: var(--line); background: var(--surface); color: var(--ink)">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="iconSun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="iconMoon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle menu" class="md:hidden p-2 rounded-lg border" style="border-color: var(--line); background: var(--surface); color: var(--ink)">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t px-4 py-3 space-y-2 text-sm" style="border-color: var(--line); background: var(--surface)">
+      <div class="flex items-center gap-2 pb-2 mb-2 border-b text-xs font-mono" style="border-color: var(--line); color: var(--mute)">
+        <span class="w-2 h-2 rounded-full status-dot"></span>
+        <span>Open to roles • Prague</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <a href="#about" class="py-1.5 hover:text-[var(--accent)]">About</a>
+        <a href="#pipeline" class="py-1.5 hover:text-[var(--accent)]">Pipeline</a>
+        <a href="#projects" class="py-1.5 hover:text-[var(--accent)]">Projects</a>
+        <a href="#experience" class="py-1.5 hover:text-[var(--accent)]">Experience</a>
+        <a href="#skills" class="py-1.5 hover:text-[var(--accent)]">Skills</a>
+        <a href="#education" class="py-1.5 hover:text-[var(--accent)]">Education</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6">
+
+    <!-- Split Hero Section -->
+    <section class="py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left: Intro -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border font-mono text-xs" style="border-color: var(--line-strong); background: var(--surface); color: var(--accent)">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>MSc Information Security • Prague</span>
+        </div>
+
+        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.03]">
+          Rahil<br>
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-[#2dd4bf] to-[#38bdf8]">Kotadiya</span>
+        </h1>
+
+        <p class="text-base sm:text-lg leading-relaxed max-w-xl" style="color: var(--mute)">
+          I’m a master’s student in information security in Prague. I harden Linux systems, automate routine work and build AI agents that ask a human before doing anything risky.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="mailto:rahilkotadiya16@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm transition-transform hover:-translate-y-0.5 shadow-lg" style="background: linear-gradient(135deg, #2dd4bf, #38bdf8); color: #051318">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>rahilkotadiya16@gmail.com</span>
+          </a>
+
+          <a href="https://github.com/kotadiyarahil" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border transition-all hover:border-[var(--accent)] hover:-translate-y-0.5" style="border-color: var(--line-strong); background: var(--surface); color: var(--ink)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.97 10.97 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.14 0 .31.21.68.8.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Interactive Mini-Terminal Widget -->
+      <div class="lg:col-span-6">
+        <div class="rounded-2xl overflow-hidden border shadow-2xl" style="border-color: var(--line-strong); background: var(--term-bg)">
+          <!-- Terminal Top Bar -->
+          <div class="flex items-center justify-between px-4 py-3 border-b" style="background: var(--term-bar); border-color: #1a2d38">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span>
+              <span class="w-3 h-3 rounded-full bg-[#febc2e]"></span>
+              <span class="w-3 h-3 rounded-full bg-[#28c840]"></span>
+            </div>
+            <div class="font-mono text-xs text-[#8ea6b2]">rahil@sec-lab:~</div>
+            <div class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#142a36] text-[#2dd4bf]">bash</div>
+          </div>
+
+          <!-- Terminal Quick Chips -->
+          <div class="flex flex-wrap items-center gap-1.5 px-4 py-2.5 border-b" style="border-color: #15252f; background: #0a1319">
+            <span class="font-mono text-[11px] text-[#6d8795] mr-1">try:</span>
+            <button type="button" data-cmd="whoami" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#1e3a46] text-[#7dd3fc] hover:bg-[#132a36] transition-colors">whoami</button>
+            <button type="button" data-cmd="projects" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#1e3a46] text-[#2dd4bf] hover:bg-[#132a36] transition-colors">projects</button>
+            <button type="button" data-cmd="skills" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#1e3a46] text-[#34d399] hover:bg-[#132a36] transition-colors">skills</button>
+            <button type="button" data-cmd="contact" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#1e3a46] text-[#fbbf24] hover:bg-[#132a36] transition-colors">contact</button>
+            <button type="button" data-cmd="sudo hire" class="cmd-chip font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#1e3a46] text-[#f472b6] hover:bg-[#132a36] transition-colors">sudo hire</button>
+          </div>
+
+          <!-- Terminal Output -->
+          <div id="termOutput" class="term-scroll h-64 sm:h-72 overflow-y-auto p-4 font-mono text-xs sm:text-[13px] leading-relaxed text-[#d7e8ee] space-y-3">
+            <div>
+              <span class="text-[#34d399]">rahil@sec-lab</span><span class="text-[#8ea6b2]">:</span><span class="text-[#38bdf8]">~</span><span class="text-[#8ea6b2]">$</span> <span class="text-[#e6f1f5]">help</span>
+              <p class="mt-1 text-[#8ea6b2]">Interactive shell ready. Type a command or click a chip above.</p>
+              <p class="text-[#2dd4bf]">Available: whoami, projects, pipeline, skills, experience, education, contact, date, clear, sudo hire</p>
+            </div>
+          </div>
+
+          <!-- Terminal Input -->
+          <form id="termForm" class="flex items-center gap-2 px-4 py-3 border-t" style="border-color: #15252f; background: #091116">
+            <label for="termInput" class="font-mono text-xs sm:text-[13px] shrink-0">
+              <span class="text-[#34d399]">rahil@sec-lab</span><span class="text-[#8ea6b2]">:</span><span class="text-[#38bdf8]">~</span><span class="text-[#8ea6b2]">$</span>
+            </label>
+            <input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="type a command..." class="w-full bg-transparent text-[#e6f1f5] font-mono text-xs sm:text-[13px] focus:outline-none placeholder:text-[#4e6875]">
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: What draws me -->
+    <section id="about" class="py-12 sm:py-16 border-t reveal" style="border-color: var(--line)">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent)">// 01. focus</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">What draws me</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Bento Card 1 -->
+        <article class="surface-card rounded-2xl p-6 flex flex-col gap-4">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center border" style="border-color: var(--line-strong); background: var(--surface-2); color: var(--accent)">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold mb-2">Forward deployed engineering</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--mute)">Sitting with the people who have the problem, then building the fix with them.</p>
+          </div>
+        </article>
+
+        <!-- Bento Card 2 -->
+        <article class="surface-card rounded-2xl p-6 flex flex-col gap-4">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center border" style="border-color: var(--line-strong); background: var(--surface-2); color: var(--accent-2)">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold mb-2">Security</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--mute)">Hardening systems, controlling access and making AI agents safe to use.</p>
+          </div>
+        </article>
+
+        <!-- Bento Card 3 -->
+        <article class="surface-card rounded-2xl p-6 flex flex-col gap-4">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center border" style="border-color: var(--line-strong); background: var(--surface-2); color: var(--emerald)">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold mb-2">DevSecOps</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--mute)">Building security checks into delivery, so problems are caught before release.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive DevSecOps Pipeline -->
+    <section id="pipeline" class="py-12 sm:py-16 border-t reveal" style="border-color: var(--line)">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent)">// 02. devsecops</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Where I’d put security</h2>
+        </div>
+        <button id="simulateBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold border transition-all hover:border-[var(--accent)] shrink-0" style="border-color: var(--line-strong); background: var(--surface); color: var(--accent)">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <span>Simulate Run</span>
+        </button>
+      </div>
+
+      <!-- Connected Pipeline Nodes -->
+      <div class="flex flex-col md:flex-row md:items-center gap-3 md:gap-0 mb-6" role="group" aria-label="DevSecOps pipeline stages">
+        <!-- Node 01: Code -->
+        <button type="button" class="pipe-node active flex-1 rounded-xl p-4 text-left flex md:flex-col items-center md:items-start gap-3" data-stage="0" aria-pressed="true">
+          <div class="flex items-center justify-between w-auto md:w-full gap-2">
+            <span class="font-mono text-xs" style="color: var(--accent)">01</span>
+            <svg class="w-4 h-4 hidden md:block" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </div>
+          <span class="font-display font-bold text-base">Code</span>
+          <span class="pipe-status font-mono text-[10px] ml-auto md:ml-0" style="color: var(--mute)">selected</span>
+        </button>
+        <div class="pipe-connector hidden md:block w-8 shrink-0" data-conn="0"></div>
+
+        <!-- Node 02: Build -->
+        <button type="button" class="pipe-node flex-1 rounded-xl p-4 text-left flex md:flex-col items-center md:items-start gap-3" data-stage="1" aria-pressed="false">
+          <div class="flex items-center justify-between w-auto md:w-full gap-2">
+            <span class="font-mono text-xs" style="color: var(--mute)">02</span>
+            <svg class="w-4 h-4 hidden md:block" style="color: var(--mute)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+          </div>
+          <span class="font-display font-bold text-base">Build</span>
+          <span class="pipe-status font-mono text-[10px] ml-auto md:ml-0" style="color: var(--mute)">ready</span>
+        </button>
+        <div class="pipe-connector hidden md:block w-8 shrink-0" data-conn="1"></div>
+
+        <!-- Node 03: Test -->
+        <button type="button" class="pipe-node flex-1 rounded-xl p-4 text-left flex md:flex-col items-center md:items-start gap-3" data-stage="2" aria-pressed="false">
+          <div class="flex items-center justify-between w-auto md:w-full gap-2">
+            <span class="font-mono text-xs" style="color: var(--mute)">03</span>
+            <svg class="w-4 h-4 hidden md:block" style="color: var(--mute)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          </div>
+          <span class="font-display font-bold text-base">Test</span>
+          <span class="pipe-status font-mono text-[10px] ml-auto md:ml-0" style="color: var(--mute)">ready</span>
+        </button>
+        <div class="pipe-connector hidden md:block w-8 shrink-0" data-conn="2"></div>
+
+        <!-- Node 04: Deploy -->
+        <button type="button" class="pipe-node flex-1 rounded-xl p-4 text-left flex md:flex-col items-center md:items-start gap-3" data-stage="3" aria-pressed="false">
+          <div class="flex items-center justify-between w-auto md:w-full gap-2">
+            <span class="font-mono text-xs" style="color: var(--mute)">04</span>
+            <svg class="w-4 h-4 hidden md:block" style="color: var(--mute)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path></svg>
+          </div>
+          <span class="font-display font-bold text-base">Deploy</span>
+          <span class="pipe-status font-mono text-[10px] ml-auto md:ml-0" style="color: var(--mute)">ready</span>
+        </button>
+        <div class="pipe-connector hidden md:block w-8 shrink-0" data-conn="3"></div>
+
+        <!-- Node 05: Monitor -->
+        <button type="button" class="pipe-node flex-1 rounded-xl p-4 text-left flex md:flex-col items-center md:items-start gap-3" data-stage="4" aria-pressed="false">
+          <div class="flex items-center justify-between w-auto md:w-full gap-2">
+            <span class="font-mono text-xs" style="color: var(--mute)">05</span>
+            <svg class="w-4 h-4 hidden md:block" style="color: var(--mute)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          </div>
+          <span class="font-display font-bold text-base">Monitor</span>
+          <span class="pipe-status font-mono text-[10px] ml-auto md:ml-0" style="color: var(--mute)">ready</span>
+        </button>
+      </div>
+
+      <!-- Inspection Console Panel -->
+      <div class="surface-card rounded-2xl p-6 font-mono text-sm" aria-live="polite">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b" style="border-color: var(--line)">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full" style="background: var(--accent)"></span>
+            <span id="stageTitle" class="font-semibold" style="color: var(--accent)">STAGE 01 // CODE</span>
+          </div>
+          <span id="stageBadge" class="text-[11px] px-2.5 py-0.5 rounded-full border" style="border-color: var(--line-strong); color: var(--mute)">gate: active</span>
+        </div>
+        <p id="stageDesc" class="font-sans text-base sm:text-lg leading-relaxed" style="color: var(--ink)">
+          Code: review changes and scan for secrets before they are merged.
+        </p>
+        <p class="font-sans text-xs mt-4" style="color: var(--mute)">
+          Choose a stage or simulate a run. This is the approach I’m learning to apply.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3: Projects with Tag Filters -->
+    <section id="projects" class="py-12 sm:py-16 border-t reveal" style="border-color: var(--line)">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent)">// 03. builds</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Projects</h2>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+          <button type="button" data-filter="all" class="filter-pill font-mono text-xs px-3.5 py-1.5 rounded-full border transition-all" style="border-color: var(--accent); background: var(--surface-2); color: var(--accent)">All</button>
+          <button type="button" data-filter="python" class="filter-pill font-mono text-xs px-3.5 py-1.5 rounded-full border transition-all" style="border-color: var(--line); background: var(--surface); color: var(--mute)">Python</button>
+          <button type="button" data-filter="security" class="filter-pill font-mono text-xs px-3.5 py-1.5 rounded-full border transition-all" style="border-color: var(--line); background: var(--surface); color: var(--mute)">Security</button>
+          <button type="button" data-filter="linux" class="filter-pill font-mono text-xs px-3.5 py-1.5 rounded-full border transition-all" style="border-color: var(--line); background: var(--surface); color: var(--mute)">Linux</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Project 1 -->
+        <article class="project-card surface-card rounded-2xl p-6 flex flex-col justify-between gap-5" data-tags="python security">
+          <div class="space-y-3">
+            <span class="inline-block font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md border" style="border-color: var(--line-strong); color: var(--emerald)">Guardrail: human approval + audit log</span>
+            <h3 class="font-display text-xl font-bold leading-snug">AI security alert triage agent</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--mute)">Triages alerts with CVE lookup, IP reputation checks and ticket creation. Tool allowlist, human approval, prompt-injection screening and an audit log.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t" style="border-color: var(--line)">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--accent)">Python</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--accent-2)">pytest</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card surface-card rounded-2xl p-6 flex flex-col justify-between gap-5" data-tags="python security linux">
+          <div class="space-y-3">
+            <span class="inline-block font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md border" style="border-color: var(--line-strong); color: var(--emerald)">Output: read-only JSON evidence</span>
+            <h3 class="font-display text-xl font-bold leading-snug">Linux hardening auditor</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--mute)">Read-only audit of SSH settings, file permissions and passwordless sudo rules, with JSON output as evidence.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t" style="border-color: var(--line)">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--accent)">Python</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--emerald)">Linux</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--accent-2)">pytest</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card surface-card rounded-2xl p-6 flex flex-col justify-between gap-5" data-tags="python security linux">
+          <div class="space-y-3">
+            <span class="inline-block font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md border" style="border-color: var(--line-strong); color: var(--accent-2)">Output: port drift report</span>
+            <h3 class="font-display text-xl font-bold leading-snug">Nmap baseline drift detector</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--mute)">Compares scans and reports newly opened and closed ports. Tested on synthetic data.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t" style="border-color: var(--line)">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--accent)">Python</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--accent-2)">Nmap</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--emerald)">Kali Linux</span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card surface-card rounded-2xl p-6 flex flex-col justify-between gap-5" data-tags="python linux">
+          <div class="space-y-3">
+            <span class="inline-block font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md border" style="border-color: var(--line-strong); color: var(--amber)">Output: error &amp; login summary</span>
+            <h3 class="font-display text-xl font-bold leading-snug">Server health monitor and log analyzer</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--mute)">Checks disk, CPU and memory, rotates logs and summarises errors and failed logins.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t" style="border-color: var(--line)">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--emerald)">Bash</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--accent)">Python</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--amber)">cron</span>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card surface-card rounded-2xl p-6 flex flex-col justify-between gap-5" data-tags="security linux">
+          <div class="space-y-3">
+            <span class="inline-block font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md border" style="border-color: var(--line-strong); color: var(--emerald)">Guardrail: SSH keys + UFW firewall</span>
+            <h3 class="font-display text-xl font-bold leading-snug">Ubuntu server home lab</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--mute)">A hardened Ubuntu Server VM with SSH keys, a UFW firewall and automated maintenance.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t" style="border-color: var(--line)">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--emerald)">Ubuntu</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--accent-2)">systemd</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md" style="background: var(--surface-2); color: var(--accent)">Bash</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Experience Timeline -->
+    <section id="experience" class="py-12 sm:py-16 border-t reveal" style="border-color: var(--line)">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent)">// 04. history</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Experience</h2>
+      </div>
+
+      <div class="relative pl-6 sm:pl-8 space-y-6 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[2px]" style="--tw-before-bg: var(--line)">
+        <div class="absolute left-[7px] top-2 bottom-2 w-[2px]" style="background: linear-gradient(to bottom, var(--accent), var(--accent-2), transparent)"></div>
+
+        <!-- Role 0 (Most Recent) -->
+        <article class="relative surface-card rounded-2xl p-6">
+          <span class="absolute -left-[25px] sm:-left-[33px] top-7 w-4 h-4 rounded-full border-2" style="border-color: var(--emerald); background: var(--bg); box-shadow: 0 0 10px var(--glow)"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 class="font-display text-xl font-bold">GitHub AI Data Trainer (Linux), SME Freelancer</h3>
+            <span class="font-mono text-xs px-3 py-1 rounded-full border w-fit" style="border-color: var(--line-strong); color: var(--emerald)">November 2026 – present</span>
+          </div>
+          <p class="text-sm leading-relaxed" style="color: var(--mute)">Evaluating, curating, and refining AI training data focused on Linux systems, command-line workflows, shell scripting, and technical accuracy on GitHub.</p>
+        </article>
+
+        <!-- Role 1 -->
+        <article class="relative surface-card rounded-2xl p-6">
+          <span class="absolute -left-[25px] sm:-left-[33px] top-7 w-4 h-4 rounded-full border-2" style="border-color: var(--accent); background: var(--bg); box-shadow: 0 0 10px var(--glow)"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 class="font-display text-xl font-bold">Business Development Executive, freelance</h3>
+            <span class="font-mono text-xs px-3 py-1 rounded-full border w-fit" style="border-color: var(--line-strong); color: var(--accent)">2025 – present</span>
+          </div>
+          <p class="text-sm leading-relaxed" style="color: var(--mute)">Explain IT and cloud services to clients and turn their requirements into proposals.</p>
+        </article>
+
+        <!-- Role 2 -->
+        <article class="relative surface-card rounded-2xl p-6">
+          <span class="absolute -left-[25px] sm:-left-[33px] top-7 w-4 h-4 rounded-full border-2" style="border-color: var(--accent-2); background: var(--bg)"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 class="font-display text-xl font-bold">IT Support, Experial Digipace Tech</h3>
+            <span class="font-mono text-xs px-3 py-1 rounded-full border w-fit" style="border-color: var(--line-strong); color: var(--accent-2)">2023 – 2025</span>
+          </div>
+          <p class="text-sm leading-relaxed" style="color: var(--mute)">Resolved support tickets, maintained Windows and Linux machines, managed access and documented fixes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5: Skills Matrix -->
+    <section id="skills" class="py-12 sm:py-16 border-t reveal" style="border-color: var(--line)">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent)">// 05. toolkit</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Skills</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="surface-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-display text-lg font-bold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full" style="background: var(--emerald)"></span>
+            Linux
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">Ubuntu</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">RHEL</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">Kali</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">hardening</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">SSH</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">firewalls</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">systemd</span>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-display text-lg font-bold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full" style="background: var(--accent)"></span>
+            Automation
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">Python</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">Bash</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">Git</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">Docker</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">Ansible basics</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">Terraform basics</span>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-display text-lg font-bold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full" style="background: var(--accent-2)"></span>
+            Cloud and monitoring
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">Google Cloud</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">AWS</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">Elasticsearch</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">Kibana</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">Prometheus</span>
+            <span class="font-mono text-xs px-3 py-1.5 rounded-lg border" style="border-color: var(--line); background: var(--surface-2)">Grafana</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Next on my list -->
+    <section id="roadmap" class="py-12 sm:py-16 border-t reveal" style="border-color: var(--line)">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent)">// 06. roadmap</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Next on my list</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="rounded-2xl p-6 border border-dashed flex flex-col gap-3 transition-colors hover:border-[var(--accent)]" style="border-color: var(--line-strong); background: var(--surface)">
+          <span class="font-mono text-xs" style="color: var(--amber)">QUEUED // 01</span>
+          <h3 class="font-display text-xl font-bold">Kubernetes and Helm</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--mute)">Deploy one of my own projects and learn to debug it when it fails.</p>
+          <div class="h-1.5 rounded-full overflow-hidden mt-auto" style="background: var(--surface-2)">
+            <div class="h-full w-1/3 rounded-full" style="background: var(--amber)"></div>
+          </div>
+        </article>
+
+        <article class="rounded-2xl p-6 border border-dashed flex flex-col gap-3 transition-colors hover:border-[var(--accent)]" style="border-color: var(--line-strong); background: var(--surface)">
+          <span class="font-mono text-xs" style="color: var(--accent-2)">QUEUED // 02</span>
+          <h3 class="font-display text-xl font-bold">Infrastructure as code</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--mute)">Rebuild a cloud setup from scratch with Terraform and Ansible.</p>
+          <div class="h-1.5 rounded-full overflow-hidden mt-auto" style="background: var(--surface-2)">
+            <div class="h-full w-2/5 rounded-full" style="background: var(--accent-2)"></div>
+          </div>
+        </article>
+
+        <article class="rounded-2xl p-6 border border-dashed flex flex-col gap-3 transition-colors hover:border-[var(--accent)]" style="border-color: var(--line-strong); background: var(--surface)">
+          <span class="font-mono text-xs" style="color: var(--accent)">QUEUED // 03</span>
+          <h3 class="font-display text-xl font-bold">A secure pipeline</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--mute)">Add dependency and image checks to every build.</p>
+          <div class="h-1.5 rounded-full overflow-hidden mt-auto" style="background: var(--surface-2)">
+            <div class="h-full w-1/2 rounded-full" style="background: var(--accent)"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 7: Education & Certificates -->
+    <section id="education" class="py-12 sm:py-16 border-t reveal" style="border-color: var(--line)">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent)">// 07. credentials</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Education</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+        <article class="surface-card rounded-2xl p-6 flex flex-col gap-2">
+          <span class="font-mono text-xs" style="color: var(--accent)">2025 – present</span>
+          <h3 class="font-display text-xl font-bold">MSc Global Information Security Management</h3>
+          <p class="text-sm" style="color: var(--mute)">Czech University of Life Sciences Prague</p>
+        </article>
+
+        <article class="surface-card rounded-2xl p-6 flex flex-col gap-2">
+          <span class="font-mono text-xs" style="color: var(--accent-2)">2023 – 2024</span>
+          <h3 class="font-display text-xl font-bold">Bachelor of Computer Application</h3>
+          <p class="text-sm" style="color: var(--mute)">Bhakta Kavi Narsinh Mehta University, Junagadh</p>
+        </article>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border font-mono text-xs" style="border-color: var(--line-strong); background: var(--surface)">
+          <svg class="w-4 h-4 shrink-0" style="color: var(--emerald)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <span>Google Cloud Cybersecurity Professional</span>
+        </div>
+        <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border font-mono text-xs" style="border-color: var(--line-strong); background: var(--surface)">
+          <svg class="w-4 h-4 shrink-0" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <span>Agentic AI Development and Security Specialization</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <footer class="py-12 sm:py-16 reveal">
+      <div class="surface-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+        <span class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent)">// let's talk</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold mt-3">Have a problem to solve?</h2>
+        <p class="text-base sm:text-lg mt-3 max-w-md mx-auto" style="color: var(--mute)">Email me and tell me what keeps breaking.</p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+          <a href="mailto:rahilkotadiya16@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm transition-transform hover:-translate-y-0.5 shadow-lg" style="background: linear-gradient(135deg, #2dd4bf, #38bdf8); color: #051318">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            <span>Email me</span>
+          </a>
+
+          <button id="copyEmailBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border transition-all hover:border-[var(--accent)]" style="border-color: var(--line-strong); background: var(--surface-2); color: var(--ink)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+            <span>Copy Email</span>
+          </button>
+
+          <a href="https://github.com/kotadiyarahil" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border transition-all hover:border-[var(--accent)]" style="border-color: var(--line-strong); background: var(--surface); color: var(--ink)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.97 10.97 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.14 0 .31.21.68.8.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+
+        <p class="font-mono text-xs mt-8" style="color: var(--mute)">
+          Prague, Czechia. Open to forward deployed, security and DevSecOps roles.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="font-mono text-xs px-4 py-2.5 rounded-xl border shadow-xl" style="background: var(--surface); border-color: var(--emerald); color: var(--emerald)">
+    Copied rahilkotadiya16@gmail.com
+  </div>
+
+  <script>
+    // Theme Toggle
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const iconSun = document.getElementById('iconSun');
+    const iconMoon = document.getElementById('iconMoon');
+
+    function setTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      try { localStorage.setItem('rk-theme', theme); } catch (e) {}
+      if (theme === 'dark') {
+        iconSun.classList.remove('hidden');
+        iconMoon.classList.add('hidden');
+      } else {
+        iconSun.classList.add('hidden');
+        iconMoon.classList.remove('hidden');
+      }
+    }
+
+    try {
+      const saved = localStorage.getItem('rk-theme');
+      if (saved === 'light' || saved === 'dark') setTheme(saved);
+    } catch (e) {}
+
+    themeToggle.addEventListener('click', () => {
+      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Interactive Mini-Terminal
+    const termOutput = document.getElementById('termOutput');
+    const termForm = document.getElementById('termForm');
+    const termInput = document.getElementById('termInput');
+
+    const commands = {
+      help: () => 'Available commands: <span class="text-[#2dd4bf]">whoami</span>, <span class="text-[#2dd4bf]">projects</span>, <span class="text-[#2dd4bf]">pipeline</span>, <span class="text-[#2dd4bf]">skills</span>, <span class="text-[#2dd4bf]">experience</span>, <span class="text-[#2dd4bf]">education</span>, <span class="text-[#2dd4bf]">contact</span>, <span class="text-[#2dd4bf]">date</span>, <span class="text-[#2dd4bf]">clear</span>, <span class="text-[#2dd4bf]">sudo hire</span>',
+      whoami: () => 'Rahil Kotadiya — MSc Global Information Security Management student in Prague. Hardening Linux, automating ops, and building human-in-the-loop AI security agents.',
+      projects: () => [
+        '1. AI security alert triage agent (Python, pytest)',
+        '2. Linux hardening auditor (Python, Linux, pytest)',
+        '3. Nmap baseline drift detector (Python, Nmap, Kali Linux)',
+        '4. Server health monitor and log analyzer (Bash, Python, cron)',
+        '5. Ubuntu server home lab (Ubuntu, systemd, Bash)'
+      ].join('<br>'),
+      pipeline: () => '01 Code → 02 Build → 03 Test → 04 Deploy → 05 Monitor<br><span class="text-[#8ea6b2]">Tip: Scroll to #pipeline and hit "Simulate Run".</span>',
+      skills: () => '<span class="text-[#34d399]">Linux:</span> Ubuntu, RHEL, Kali, hardening, SSH, firewalls, systemd<br><span class="text-[#2dd4bf]">Automation:</span> Python, Bash, Git, Docker, Ansible & Terraform basics<br><span class="text-[#38bdf8]">Cloud/Obs:</span> GCP, AWS, Elasticsearch, Kibana, Prometheus, Grafana',
+      experience: () => '• Nov 2026–present: GitHub AI Data Trainer (Linux), SME Freelancer<br>• 2025–present: Business Development Executive, freelance<br>• 2023–2025: IT Support, Experial Digipace Tech',
+      education: () => '• MSc Global Information Security Management — CZU Prague (2025–present)<br>• BCA — Bhakta Kavi Narsinh Mehta University (2023–2024)',
+      contact: () => 'Email: <span class="text-[#2dd4bf]">rahilkotadiya16@gmail.com</span><br>GitHub: <span class="text-[#38bdf8]">github.com/kotadiyarahil</span><br>Location: Prague, Czechia',
+      date: () => new Date().toString(),
+      'sudo hire': () => '<span class="text-[#34d399]">[sudo] approval required:</span> Asking human... <span class="text-[#fbbf24]">APPROVED!</span><br>Email <span class="text-[#2dd4bf]">rahilkotadiya16@gmail.com</span> to kick off the conversation.'
+    };
+
+    function runCommand(raw) {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      if (cmd === 'clear') {
+        termOutput.innerHTML = '';
+        return;
+      }
+      const entry = document.createElement('div');
+      const safeCmd = raw.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const response = commands[cmd]
+        ? commands[cmd]()
+        : `bash: ${safeCmd}: command not found. Type <span class="text-[#2dd4bf]">help</span>.`;
+      entry.innerHTML = `
+        <div><span class="text-[#34d399]">rahil@sec-lab</span><span class="text-[#8ea6b2]">:</span><span class="text-[#38bdf8]">~</span><span class="text-[#8ea6b2]">$</span> <span class="text-[#e6f1f5]">${safeCmd}</span></div>
+        <div class="mt-1 text-[#b6ccd6]">${response}</div>
+      `;
+      termOutput.appendChild(entry);
+      termOutput.scrollTop = termOutput.scrollHeight;
+    }
+
+    termForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runCommand(termInput.value);
+      termInput.value = '';
+    });
+
+    document.querySelectorAll('.cmd-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        runCommand(chip.dataset.cmd);
+        termInput.focus();
+      });
+    });
+
+    // Interactive DevSecOps Pipeline
+    const stages = [
+      { label: 'STAGE 01 // CODE', desc: 'Code: review changes and scan for secrets before they are merged.' },
+      { label: 'STAGE 02 // BUILD', desc: 'Build: check dependencies and container images for known vulnerabilities.' },
+      { label: 'STAGE 03 // TEST', desc: 'Test: run automated tests, including ones that try to misuse the system.' },
+      { label: 'STAGE 04 // DEPLOY', desc: 'Deploy: give each service only the access it needs, and keep a human approval for risky changes.' },
+      { label: 'STAGE 05 // MONITOR', desc: 'Monitor: collect logs, alert on unusual activity and feed lessons back into the code.' }
+    ];
+
+    const pipeNodes = document.querySelectorAll('.pipe-node');
+    const pipeConns = document.querySelectorAll('.pipe-connector');
+    const stageTitle = document.getElementById('stageTitle');
+    const stageBadge = document.getElementById('stageBadge');
+    const stageDesc = document.getElementById('stageDesc');
+    const simulateBtn = document.getElementById('simulateBtn');
+    let isSimulating = false;
+
+    function selectStage(idx, badgeText = 'gate: active', statusMode = 'manual') {
+      pipeNodes.forEach((node, i) => {
+        const isActive = i === idx;
+        node.classList.toggle('active', isActive);
+        node.setAttribute('aria-pressed', String(isActive));
+        if (statusMode === 'manual') {
+          node.classList.remove('passed');
+          node.querySelector('.pipe-status').textContent = isActive ? 'selected' : 'ready';
+        }
+      });
+      stageTitle.textContent = stages[idx].label;
+      stageBadge.textContent = badgeText;
+      stageDesc.textContent = stages[idx].desc;
+    }
+
+    pipeNodes.forEach(node => {
+      node.addEventListener('click', () => {
+        if (isSimulating) return;
+        pipeConns.forEach(c => c.classList.remove('active'));
+        selectStage(Number(node.dataset.stage));
+      });
+    });
+
+    simulateBtn.addEventListener('click', async () => {
+      if (isSimulating) return;
+      isSimulating = true;
+      simulateBtn.disabled = true;
+      simulateBtn.style.opacity = '0.6';
+
+      pipeNodes.forEach(n => {
+        n.classList.remove('active', 'passed');
+        n.querySelector('.pipe-status').textContent = 'queued';
+      });
+      pipeConns.forEach(c => c.classList.remove('active'));
+
+      for (let i = 0; i < stages.length; i++) {
+        pipeNodes[i].querySelector('.pipe-status').textContent = 'checking...';
+        selectStage(i, 'status: scanning...', 'sim');
+        await new Promise(r => setTimeout(r, 700));
+        pipeNodes[i].classList.add('passed');
+        pipeNodes[i].querySelector('.pipe-status').textContent = 'passed';
+        if (pipeConns[i]) pipeConns[i].classList.add('active');
+      }
+
+      stageBadge.textContent = 'run: complete (5/5 passed)';
+      isSimulating = false;
+      simulateBtn.disabled = false;
+      simulateBtn.style.opacity = '1';
+    });
+
+    // Project Tag Filter
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const projectCards = document.querySelectorAll('#projectsGrid .project-card');
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const filter = pill.dataset.filter;
+        filterPills.forEach(p => {
+          const active = p === pill;
+          p.style.borderColor = active ? 'var(--accent)' : 'var(--line)';
+          p.style.background = active ? 'var(--surface-2)' : 'var(--surface)';
+          p.style.color = active ? 'var(--accent)' : 'var(--mute)';
+        });
+
+        projectCards.forEach(card => {
+          const tags = card.dataset.tags.split(' ');
+          const show = filter === 'all' || tags.includes(filter);
+          card.style.display = show ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Copy Email Button with Toast
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    copyEmailBtn.addEventListener('click', () => {
+      const email = 'rahilkotadiya16@gmail.com';
+      const temp = document.createElement('textarea');
+      temp.value = email;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(temp);
+
+      toast.textContent = 'Copied! ' + email;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    });
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
