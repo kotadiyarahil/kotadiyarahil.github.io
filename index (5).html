@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rahil Kotadiya – Linux, automation and security</title>
+<meta name="claude:search" content="Portfolio of Rahil Kotadiya, an information security master’s student in Prague. It lists Linux, automation and security projects, experience, skills and contact details on one plain, readable page.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f3;--ink:#10262e;--mute:#4a626a;--line:#b9c9ce;--hero:#0d4f5c;--on:#f2fbfa;--link:#0b6673;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1c21;--ink:#e3eef0;--mute:#9db4bb;--line:#2c454d;--hero:#123f49;--link:#6fd0d6}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1c21;--ink:#e3eef0;--mute:#9db4bb;--line:#2c454d;--hero:#123f49;--link:#6fd0d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:60rem;margin:auto;padding:0 1.25rem}
+header{background:var(--hero);color:var(--on);padding:4rem 0 3rem}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2.8rem,10vw,5.5rem);font-weight:800}
+header p{max-width:34rem;font-size:1.15rem}
+header a{color:var(--on);margin-right:1.25rem;font-weight:600}
+a{color:var(--link)}
+section{display:grid;grid-template-columns:12rem 1fr;gap:1rem 2rem;padding:2.5rem 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.5rem}
+h3{font-size:1.15rem;margin-bottom:.25rem}
+article{margin-bottom:1.75rem}
+article p{margin:0}
+small,dt{color:var(--mute);font-size:.9rem}
+dt{font-weight:600}
+dd{margin:0 0 .8rem}
+dl{margin:0}
+footer{padding:2rem 0}
+.pipe{display:flex;flex-wrap:wrap;gap:.5rem}
+.pipe button{flex:1 1 6rem;font:600 1rem "IBM Plex Sans",system-ui,sans-serif;padding:.8rem;background:none;color:var(--ink);border:2px solid var(--line);border-bottom-width:6px;cursor:pointer}
+.pipe button[aria-pressed="true"]{border-color:var(--link)}
+.pipe button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+#check{min-height:5rem;margin:1rem 0 0;font-size:1.15rem}
+@media (max-width:40rem){section{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Rahil Kotadiya</h1>
+<p>I’m a master’s student in information security in Prague. I harden Linux systems, automate routine work and build AI agents that ask a human before doing anything risky.</p>
+<a href="mailto:rahilkotadiya16@gmail.com">rahilkotadiya16@gmail.com</a>
+<a href="https://github.com/kotadiyarahil" target="_blank" rel="noopener">GitHub</a>
+</div></header>
+<main class="wrap">
+<section><h2>What draws me</h2><div>
+<article><h3>Forward deployed engineering</h3><p>Sitting with the people who have the problem, then building the fix with them.</p></article>
+<article><h3>Security</h3><p>Hardening systems, controlling access and making AI agents safe to use.</p></article>
+<article><h3>DevSecOps</h3><p>Building security checks into delivery, so problems are caught before release.</p></article>
+</div></section>
+<section><h2>Where I’d put security</h2><div>
+<div class="pipe">
+<button type="button" aria-pressed="true" data-c="Code: review changes and scan for secrets before they are merged.">Code</button>
+<button type="button" aria-pressed="false" data-c="Build: check dependencies and container images for known vulnerabilities.">Build</button>
+<button type="button" aria-pressed="false" data-c="Test: run automated tests, including ones that try to misuse the system.">Test</button>
+<button type="button" aria-pressed="false" data-c="Deploy: give each service only the access it needs, and keep a human approval for risky changes.">Deploy</button>
+<button type="button" aria-pressed="false" data-c="Monitor: collect logs, alert on unusual activity and feed lessons back into the code.">Monitor</button>
+</div>
+<p id="check" aria-live="polite">Code: review changes and scan for secrets before they are merged.</p>
+<small>Choose a stage. This is the approach I’m learning to apply.</small>
+</div></section>
+<section><h2>Projects</h2><div>
+<article><h3>AI security alert triage agent</h3><p>Triages alerts with CVE lookup, IP reputation checks and ticket creation. Tool allowlist, human approval, prompt-injection screening and an audit log.</p><small>Python, pytest</small></article>
+<article><h3>Linux hardening auditor</h3><p>Read-only audit of SSH settings, file permissions and passwordless sudo rules, with JSON output as evidence.</p><small>Python, Linux, pytest</small></article>
+<article><h3>Nmap baseline drift detector</h3><p>Compares scans and reports newly opened and closed ports. Tested on synthetic data.</p><small>Python, Nmap, Kali Linux</small></article>
+<article><h3>Server health monitor and log analyzer</h3><p>Checks disk, CPU and memory, rotates logs and summarises errors and failed logins.</p><small>Bash, Python, cron</small></article>
+<article><h3>Ubuntu server home lab</h3><p>A hardened Ubuntu Server VM with SSH keys, a UFW firewall and automated maintenance.</p><small>Ubuntu, systemd, Bash</small></article>
+</div></section>
+<section><h2>Experience</h2><div>
+<article><h3>IT Support, Experial Digipace Tech</h3><small>2023 – 2025</small><p>Resolved support tickets, maintained Windows and Linux machines, managed access and documented fixes.</p></article>
+<article><h3>Business Development Executive, freelance</h3><small>2025 – present</small><p>Explain IT and cloud services to clients and turn their requirements into proposals.</p></article>
+</div></section>
+<section><h2>Skills</h2><dl>
+<dt>Linux</dt><dd>Ubuntu, RHEL, Kali, hardening, SSH, firewalls, systemd</dd>
+<dt>Automation</dt><dd>Python, Bash, Git, Docker, Ansible and Terraform basics</dd>
+<dt>Cloud and monitoring</dt><dd>Google Cloud, AWS, Elasticsearch, Kibana, Prometheus, Grafana</dd>
+</dl></section>
+<section><h2>Next on my list</h2><div>
+<article><h3>Kubernetes and Helm</h3><p>Deploy one of my own projects and learn to debug it when it fails.</p></article>
+<article><h3>Infrastructure as code</h3><p>Rebuild a cloud setup from scratch with Terraform and Ansible.</p></article>
+<article><h3>A secure pipeline</h3><p>Add dependency and image checks to every build.</p></article>
+</div></section>
+<section><h2>Education</h2><div>
+<article><h3>MSc Global Information Security Management</h3><p>Czech University of Life Sciences Prague</p><small>2025 – present</small></article>
+<article><h3>Bachelor of Computer Application</h3><p>Bhakta Kavi Narsinh Mehta University, Junagadh</p><small>2023 – 2024</small></article>
+<p>Certificates: Google Cloud Cybersecurity Professional; Agentic AI Development and Security Specialization.</p>
+</div></section>
+</main>
+<footer class="wrap"><h2>Have a problem to solve?</h2><p><a href="mailto:rahilkotadiya16@gmail.com">Email me</a> and tell me what keeps breaking.</p><small>Prague, Czechia. Open to forward deployed, security and DevSecOps roles.</small></footer>
+<script>
+const b=document.querySelectorAll('.pipe button');
+b.forEach(x=>x.addEventListener('click',()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));document.getElementById('check').textContent=x.dataset.c}));
+</script>
+</body>
+</html>
